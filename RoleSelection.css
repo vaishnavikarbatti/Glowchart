@@ -1,0 +1,243 @@
+.role-selection-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.role-selection-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.role-selection-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+  padding: 50px;
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.role-selection-card:hover {
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  transform: translateY(-5px);
+}
+
+.logo-section {
+  margin-bottom: 40px;
+}
+
+.logo-icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.role-selection-card h1 {
+  font-size: 48px;
+  font-weight: 800;
+  color: #4c1d95;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.5px;
+}
+
+.highlight {
+  background: linear-gradient(135deg, #7e22ce, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: #6b7280;
+  margin: 0 0 10px 0;
+  font-weight: 500;
+}
+
+.instruction {
+  margin-bottom: 40px;
+}
+
+.instruction h2 {
+  font-size: 32px;
+  color: #4c1d95;
+  margin: 0 0 15px 0;
+  font-weight: 700;
+}
+
+.instruction p {
+  font-size: 18px;
+  color: #6b7280;
+  margin: 0;
+  font-weight: 400;
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px;
+  margin: 40px 0;
+}
+
+.role-card {
+  background: white;
+  border-radius: 20px;
+  padding: 35px 30px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 2px solid #e5e7eb;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.role-card:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(126, 34, 206, 0.25);
+  border-color: #7e22ce;
+}
+
+.role-card.customer-role:hover {
+  border-color: #7e22ce;
+}
+
+.role-card.admin-role:hover {
+  border-color: #ec4899;
+}
+
+.role-badge {
+  font-size: 50px;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+
+.role-card:hover .role-badge {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.role-content h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 20px 0;
+}
+
+.role-description {
+  font-size: 16px;
+  color: #4b5563;
+  margin: 0 0 30px 0;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.role-button {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.5px;
+}
+
+.customer-button {
+  background: linear-gradient(135deg, #7e22ce 0%, #9333ea 100%);
+  color: white;
+}
+
+.admin-button {
+  background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+  color: white;
+}
+
+.role-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.role-footer {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.role-footer p {
+  font-size: 16px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.role-footer a {
+  color: #7e22ce;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.role-footer a:hover {
+  color: #9333ea;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .role-selection-card {
+    padding: 30px 20px;
+  }
+  
+  .role-selection-card h1 {
+    font-size: 36px;
+  }
+  
+  .roles-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .role-card {
+    padding: 30px 20px;
+  }
+  
+  .instruction h2 {
+    font-size: 26px;
+  }
+  
+  .role-content h3 {
+    font-size: 24px;
+  }
+  
+  .role-features li {
+    font-size: 15px;
+  }
+}
